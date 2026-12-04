@@ -9,7 +9,7 @@ less loaded worker, while keeping every packet of a flow on one worker.
 | Folder | Purpose |
 |---|---|
 | [`demo/`](demo/) | A live terminal demo on two CloudLab nodes. The same traffic is replayed at the same rate to 8 workers, first with stock Zeek and then with our program. |
-| [`ebpf_zeek/`](ebpf_zeek/) | Contains the eBPF program (`steer.py`), scripts to start Zeek workers with it on any Linux machine, and a self-test that checks for errors. |
+| [`ebpf_zeek/`](ebpf_zeek/) | Contains the eBPF program (`steer.py`), scripts to start Zeek workers with it on Linux, and a self-test that checks for errors. |
 
 The `ebpf_zeek/` self-test verifies:
 
@@ -19,5 +19,7 @@ The `ebpf_zeek/` self-test verifies:
 - The same connections are logged as with a single stock Zeek worker.
 
 Each folder's README explains how to run it. `demo/` uses `ebpf_zeek/steer.py`, so the two folders should stay horizontal to one another.
+
+Our testing was completed on CloudLab Clemson cluster c8220 nodes, running Ubuntu 22.04 and Linux kernel 5.15.
 
 Attribution: This code and documentation in this bottleneck mitigation was created with the assistance of Claude Code.

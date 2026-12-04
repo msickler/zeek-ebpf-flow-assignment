@@ -102,9 +102,10 @@ The test only works with a pcap and rate that one (reference) Zeek worker can ke
 - **IP fragments.** The program reads ports right after the IPv4 header without checking for fragments. Fragments
   after the first carry payload there, not ports, so they land on arbitrary workers, and the data is lost. Connections 
   aren't split, but they fail `compare`. Zeek can have the kernel reassemble fragments before fanout 
-  (AF_Packet::enable_defrag), but that is off by default (for FANOUT_HASH, as well), and we leave it off. Turning it 
+  (AF_Packet::enable_defrag), but that is off by default (including with stock alongside FANOUT_HASH), and we leave it off. Turning it 
   on would also require steer.py to set PACKET_FANOUT_FLAG_DEFRAG, because every socket in a fanout group must 
   use the same flags.
+    - https://docs.zeek.org/en/current/scripts/base/init-bare.zeek.html#id-AF_Packet::enable_defrag
 - **At most 16 workers.**
 - **One run per host.** Workers always use the container names `zw0`–`zw15`, and fanout group IDs are shared by every interface on the host, so two runs can't share a machine, even on different interfaces.
 - **Restarts.** If a worker or `steer.py` restarts, the slot numbers shift and existing flows go to the wrong
